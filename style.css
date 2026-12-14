@@ -1,0 +1,1330 @@
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =================================
+   NEW NASA NAVBAR
+================================= */
+
+.navbar {
+    width: 100%;
+    height: 90px;
+    background: #050505;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 55px;
+    position: relative;
+    z-index: 1000;
+}
+
+/* Left Navigation */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-left a {
+    color: white;
+    /* display: flex; */
+    /* flex-direction: row; */
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-left a:hover {
+    color: #fc3d21;
+}
+
+/* Center Logo */
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.logo img {
+    width: 75px;
+    display: block;
+}
+
+/* Right Navigation */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-left: auto;
+}
+
+
+.nav-right a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-right a:hover {
+    color: #fc3d21;
+}
+
+
+.search {
+    
+    width: max-content;
+    /* display: flex; */
+    /* align-items: center; */
+    padding: 14px;
+    background: black;
+}
+
+.search input {
+    font-size: 16px;
+    color: white;
+    margin-left: 14px;
+    background: transparent;
+    border: 1px solid gray;
+}
+
+.search:hover {
+    color: #fc3d21;
+}
+
+/* Hide mobile elements on desktop */
+#menu-toggle,
+.hamburger,
+.mobile-menu {
+    display: none;
+}
+
+/* =================================
+   MOBILE NAVBAR
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        height: 75px;
+        padding: 0 20px;
+    }
+
+    /* Logo stays in center */
+    .logo img {
+        width: 60px;
+    }
+
+    /* Hide desktop navigation */
+    .nav-left,
+    .nav-right {
+        display: none;
+    }
+
+    /* Checkbox */
+    #menu-toggle {
+        display: none;
+    }
+
+    /* Hamburger */
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+        margin-left: auto;
+        z-index: 1002;
+    }
+
+    .hamburger span {
+        width: 27px;
+        height: 3px;
+        background: white;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+        display: flex;
+        flex-direction: column;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        background: #080808;
+        padding: 0 25px;
+
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+
+        transition: 0.4s ease;
+    }
+
+    .mobile-menu a {
+        color: white;
+        text-decoration: none;
+        padding: 17px 0;
+        border-bottom: 1px solid #292929;
+        font-size: 15px;
+    }
+
+    .mobile-menu a:hover {
+        color: #fc3d21;
+    }
+
+    /* Open Mobile Menu */
+    #menu-toggle:checked ~ .mobile-menu {
+        max-height: 400px;
+        padding: 10px 25px;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Hamburger Animation */
+    #menu-toggle:checked + .hamburger span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    #menu-toggle:checked + .hamburger span:nth-child(2) {
+        opacity: 0;
+    }
+
+    #menu-toggle:checked + .hamburger span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+}
+
+
+
+
+/* Hero Section */
+.hero {
+    width: 100%;
+    height: 600px;
+
+    background-image: 
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.85),
+            rgba(0, 0, 0, 0.2)
+        ),
+        url("./assets/5.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 0 80px;
+}
+
+
+
+/* Hero Content */
+.hero-content {
+    max-width: 600px;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 65px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    color: #e0e0e0;
+}
+
+.hero-btn {
+    display: inline-block;
+    background-color: #fc3d21;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background-color: #d52b13;
+}
+
+.section-footer {
+    border-top:1px solid white ;
+    padding-top: 50px;
+    margin-top: 50px;
+    display: flex;
+    justify-content: space-between;
+}
+
+
+
+
+/* Latest News Section */
+.latest-news {
+    background: #fff;
+    color: white;
+    padding: 80px 60px;
+}
+
+.news-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 40px;
+}
+/* 
+.news-label {
+    color: #fc3d21;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+} */
+
+.news-heading h2 {
+    color: #000;
+    font-size: 42px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.news-heading p {
+    color: #aaa;
+    font-size: 16px;
+}
+
+.recent-publish {
+    color: black;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.view-all:hover {
+    color: #fc3d21;
+}
+
+/* News Layout */
+.news-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+
+
+
+
+/* Featured News */
+.news-featured {
+    height: 550px;
+    position: relative;
+    overflow: hidden;
+}
+
+.news-featured img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.news-featured:hover img {
+    transform: scale(1.06);
+}
+
+.news-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.95)
+    );
+}
+
+.news-overlay span,
+.news-card-content span {
+    color: #fc3d21;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.news-overlay h3 {
+    font-size: 32px;
+    margin: 15px 0;
+    max-width: 600px;
+}
+
+.news-overlay p {
+    color: #ddd;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.news-overlay a,
+.news-card-content a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.news-overlay a:hover,
+.news-card-content a:hover {
+    color: #fc3d21;
+}
+
+/* Side News */
+.news-side {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.news-card {
+    position: relative;
+    height: 262px;
+    overflow: hidden;
+}
+
+.news-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.news-card:hover img {
+    transform: scale(1.07);
+}
+
+.news-card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 22px;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.95)
+    );
+}
+
+.news-card-content h3 {
+    font-size: 19px;
+    margin: 10px 0 15px;
+}
+
+.news-footer {
+    color: #000;
+    padding-top: 20px;
+    /* margin-top: 50px; */
+    display: flex;
+    justify-content: space-around;
+}
+
+.news-footer h5 {
+    margin-top: 10px;
+    /* gap: 20px; */
+}
+
+.news-footer p {
+    margin-top: 10px;
+    font-size: small;
+}
+
+.news-footer img {
+    border-radius: 100px;
+    float: left;
+}
+
+/* Hero Section */
+.hero-2 {
+    width: 100%;
+    height: 600px;
+
+    background-image: 
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.85),
+            rgba(0, 0, 0, 0.2)
+        ),
+        url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2000");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 0 80px;
+}
+
+
+
+/* Hero Content */
+.hero-content-2 {
+    max-width: 600px;
+    color: white;
+}
+
+.hero-content-2 h1 {
+    font-size: 45px;
+    font-weight: 670;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero-content-2 p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    color: #e0e0e0;
+}
+
+.hero-btn-2 {
+    display: inline-block;
+    /* background-color: #fc3d21; */
+    color: white;
+    /* padding: 15px 30px; */
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: bold;
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+
+
+/* Featured Missions */
+.missions {
+    background-color: #080808;
+    padding: 80px 60px;
+    color: white;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+    margin-bottom: 50px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* Mission Cards */
+.mission-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.mission-card {
+    /* background-image: url(); */
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.mission-card:hover {
+    transform: translateY(-8px);
+}
+
+.mission-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.mission-info {
+    padding: 25px;
+}
+
+.mission-info h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.mission-info p {
+    color: #bbb;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.mission-info a {
+    color: #fc3d21;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.mission-info a:hover {
+    color: white;
+}
+
+
+
+
+
+
+
+/* NASA Footer */
+.footer {
+    background-color: #111;
+    color: white;
+    padding: 70px 60px 25px;
+}
+
+/* Footer Top */
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid #333;
+}
+
+/* Brand */
+.footer-brand {
+    max-width: 350px;
+}
+
+.footer-brand img {
+    width: 80px;
+    margin-bottom: 25px;
+}
+
+.footer-brand h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.footer-brand p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.footer-btn {
+    display: inline-block;
+    color: white;
+    background-color: #fc3d21;
+    padding: 13px 22px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.footer-btn:hover {
+    background-color: #d52b13;
+}
+
+/* Footer Links */
+.footer-links {
+    display: flex;
+    gap: 80px;
+}
+
+.footer-links div {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-links h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-bottom p {
+    color: #888;
+    font-size: 12px;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.social-links a:hover {
+    color: #fc3d21;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+/* Laptop and small desktop */
+@media screen and (max-width: 1200px) {
+
+    .navbar {
+        padding: 0 25px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links li a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 0 50px;
+    }
+
+    .hero-content h1 {
+        font-size: 55px;
+    }
+
+    .missions,
+    .latest-news {
+        padding: 70px 35px;
+    }
+
+    .footer-links {
+        gap: 40px;
+    }
+}
+
+
+/* Tablet */
+@media screen and (max-width: 992px) {
+
+    /* Navbar */
+    .navbar {
+        height: auto;
+        min-height: 80px;
+        padding: 15px 25px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo img {
+        width: 65px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-right {
+        margin-left: auto;
+    }
+
+    /* Hero */
+    .hero {
+        height: 500px;
+        padding: 0 35px;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    /* Missions */
+    .mission-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* News */
+    .news-container {
+        grid-template-columns: 1fr;
+    }
+
+    .news-featured {
+        height: 450px;
+    }
+
+    .news-side {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .news-card {
+        height: 250px;
+    }
+
+    /* Footer */
+    .footer-top {
+        flex-direction: column;
+    }
+
+    .footer-links {
+        justify-content: space-between;
+        gap: 25px;
+    }
+}
+
+
+/* Mobile */
+@media screen and (max-width: 576px) {
+
+    /* Navbar */
+    .navbar {
+        padding: 15px;
+    }
+
+    .logo img {
+        width: 55px;
+    }
+
+    .nav-links {
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    .nav-links li a {
+        font-size: 11px;
+    }
+
+    .nav-right {
+        gap: 15px;
+    }
+
+    .nasa-plus {
+        font-size: 13px;
+    }
+
+    .search {
+        font-size: 24px;
+    }
+
+    /* Hero */
+    .hero {
+        height: 450px;
+        padding: 0 22px;
+        background-position: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .hero-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    /* Missions */
+    .missions {
+        padding: 55px 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .section-heading p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .mission-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .mission-card img {
+        height: 220px;
+    }
+
+    .mission-info {
+        padding: 20px;
+    }
+
+    .mission-info h3 {
+        font-size: 21px;
+    }
+
+    /* Latest News */
+    .latest-news {
+        padding: 55px 20px;
+    }
+
+    .news-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .news-heading h2 {
+        font-size: 30px;
+    }
+
+    .news-heading p {
+        font-size: 14px;
+    }
+
+    .news-featured {
+        height: 400px;
+    }
+
+    .news-overlay {
+        padding: 20px;
+    }
+
+    .news-overlay h3 {
+        font-size: 23px;
+    }
+
+    .news-overlay p {
+        font-size: 13px;
+    }
+
+    .news-side {
+        grid-template-columns: 1fr;
+    }
+
+    .news-card {
+        height: 240px;
+    }
+
+    .news-card-content h3 {
+        font-size: 17px;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 50px 20px 25px;
+    }
+
+    .footer-top {
+        gap: 40px;
+        padding-bottom: 35px;
+    }
+
+    .footer-brand {
+        max-width: 100%;
+    }
+
+    .footer-links {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .social-links {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+
+/* Very small mobile screens */
+@media screen and (max-width: 380px) {
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .nav-links {
+        gap: 9px;
+    }
+
+    .nav-links li a {
+        font-size: 10px;
+    }
+
+    .news-heading h2 {
+        font-size: 26px;
+    }
+
+    .footer-links {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+
+
+/* =================================
+   HAMBURGER MENU
+================================= */
+
+/* Hide checkbox */
+#menu-toggle {
+    display: none;
+}
+
+/* Hamburger icon */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 1001;
+}
+
+.hamburger span {
+    width: 28px;
+    height: 3px;
+    background: white;
+    border-radius: 5px;
+    transition: 0.3s ease;
+}
+
+/* Mobile Navigation */
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        position: relative;
+        min-height: 75px;
+        padding: 15px 20px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+    }
+
+    /* Show hamburger */
+    .hamburger {
+        display: flex;
+        margin-left: auto;
+        order: 2;
+    }
+
+    /* Right side */
+    .nav-right {
+        order: 3;
+        margin-left: 15px;
+        gap: 12px;
+    }
+
+
+
+    /* Navigation links */
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #080808;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 0;
+        padding: 0 25px;
+
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+
+        transition: max-height 0.4s ease,
+                    opacity 0.3s ease,
+                    padding 0.3s ease;
+
+        z-index: 1000;
+    }
+
+    .nav-links li {
+        width: 100%;
+        border-bottom: 1px solid #292929;
+    }
+
+    .nav-links li a {
+        display: block;
+        padding: 15px 0;
+        font-size: 15px;
+    }
+
+    /* Open menu */
+    #menu-toggle:checked ~ .nav-links {
+        max-height: 500px;
+        padding: 10px 25px;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Hamburger animation */
+    #menu-toggle:checked + .hamburger span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    #menu-toggle:checked + .hamburger span:nth-child(2) {
+        opacity: 0;
+    }
+
+    #menu-toggle:checked + .hamburger span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+}
+
+
+
+/* Hero Animations */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content h1 {
+    animation: fadeInUp 1s ease forwards;
+}
+
+.hero-content p {
+    animation: fadeInUp 1.3s ease forwards;
+}
+
+.hero-btn {
+    animation: fadeInUp 1.6s ease forwards;
+}
+
+
+/* Mission Card Animations */
+
+.mission-card {
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+.mission-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+}
+
+.mission-card img {
+    transition: transform 0.6s ease;
+}
+
+.mission-card:hover img {
+    transform: scale(1.08);
+}
+
+
+
+/* News Animations */
+
+.news-featured img,
+.news-card img {
+    transition: transform 0.7s ease;
+}
+
+.news-featured:hover img,
+.news-card:hover img {
+    transform: scale(1.1);
+}
+
+.news-overlay,
+.news-card-content {
+    transition: background 0.4s ease;
+}
+
+.news-featured:hover .news-overlay,
+.news-card:hover .news-card-content {
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.98)
+    );
+}
+
+
+
+
+/* Button Animations */
+
+.hero-btn,
+.footer-btn {
+    transition: all 0.3s ease;
+}
+
+.hero-btn:hover,
+.footer-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(252, 61, 33, 0.35);
+}
+
+/* Button click effect */
+.hero-btn:active,
+.footer-btn:active {
+    transform: scale(0.96);
+}
+
+
+
+/* Navbar Link Animation */
+
+.nav-links li a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-links li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: #fc3d21;
+    transition: width 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: #fc3d21;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+
+
+/* Scroll Reveal Animation */
+
+@keyframes revealSection {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.missions,
+.latest-news {
+    animation: revealSection linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+}
+
+
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
